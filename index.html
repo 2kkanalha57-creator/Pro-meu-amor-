@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um universo inteiro | Kalyne</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --blue: #9bc9ff;
+  --deep: #06152d;
+  --light: #e5f1ff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:#06152d;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px 20px;
+  position:relative;
+  background:
+    linear-gradient(rgba(3,12,35,.48),rgba(3,12,35,.82)),
+    url('jardim-azul.jpg') center/cover no-repeat;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse,transparent 15%,rgba(1,8,25,.5));
+  pointer-events:none;
+}
+
+.hero-content {
+  max-width:850px;
+  position:relative;
+  z-index:2;
+  animation:appear 2s ease;
+}
+
+.eyebrow {
+  color:#b8d9ff;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:11px;
+  margin-bottom:28px;
+}
+
+h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,8vw,76px);
+  font-weight:400;
+  line-height:1.1;
+  color:#e4efff;
+  text-shadow:0 0 30px #70aaff;
+}
+
+.hero-content p {
+  color:#d4e4ff;
+  font-size:14px;
+  margin:25px auto 35px;
+  line-height:1.9;
+  max-width:550px;
+}
+
+button {
+  border:1px solid rgba(208,230,255,.65);
+  background:linear-gradient(135deg,#527fc5,#263f82);
+  color:white;
+  padding:16px 35px;
+  border-radius:50px;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  letter-spacing:1px;
+  font-size:13px;
+  transition:.4s;
+  box-shadow:0 0 25px rgba(91,150,255,.35);
+}
+
+button:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 35px #609bff;
+}
+
+.section {
+  padding:100px 22px;
+  max-width:1050px;
+  margin:auto;
+}
+
+.section-title {
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;
+  color:#c5ddff;
+  font-weight:400;
+  margin-bottom:18px;
+}
+
+.subtitle {
+  text-align:center;
+  color:#a9c5e9;
+  font-size:13px;
+  margin-bottom:55px;
+}
+
+.divider {
+  width:75px;
+  height:1px;
+  background:#9bc9ff;
+  margin:25px auto;
+  box-shadow:0 0 15px #8cbfff;
+}
+
+/* CARTA */
+
+.letter-section {
+  background:linear-gradient(180deg,#081a39,#102a50,#081a39);
+  padding:100px 20px;
+}
+
+.letter {
+  max-width:760px;
+  margin:auto;
+  padding:45px 35px;
+  border:1px solid rgba(180,210,255,.35);
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(12px);
+  border-radius:18px;
+  box-shadow:0 0 45px rgba(63,132,255,.13);
+  line-height:2.1;
+  color:#e3edff;
+  font-size:14px;
+  display:none;
+  animation:appear 1.3s ease;
+}
+
+.letter.show { display:block; }
+
+.letter p { margin-bottom:20px; }
+
+.signature {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  font-style:italic;
+  color:#a9ceff;
+  text-align:right;
+  margin-top:35px;
+}
+
+/* FOTOS */
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+}
+
+.photo {
+  background:rgba(255,255,255,.07);
+  padding:12px;
+  border:1px solid rgba(175,210,255,.2);
+  border-radius:12px;
+  transition:.4s;
+  cursor:pointer;
+}
+
+.photo:hover {
+  transform:translateY(-8px) rotate(-1deg);
+  box-shadow:0 0 30px rgba(93,155,255,.3);
+}
+
+.photo img {
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:7px;
+  display:block;
+}
+
+.photo p {
+  text-align:center;
+  padding:16px 5px 8px;
+  color:#c5ddff;
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+}
+
+/* MOMENTOS */
+
+.memory {
+  padding:30px;
+  border-left:1px solid #8cbaff;
+  margin:30px auto;
+  max-width:650px;
+  background:linear-gradient(90deg,rgba(102,157,255,.1),transparent);
+}
+
+.memory h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  color:#c1dcff;
+  margin-bottom:10px;
+  font-weight:400;
+}
+
+.memory p {
+  color:#c0d1e9;
+  line-height:1.8;
+  font-size:13px;
+}
+
+/* FINAL */
+
+.final-section {
+  text-align:center;
+  padding:120px 25px;
+  background:
+    linear-gradient(rgba(3,12,35,.55),rgba(3,12,35,.85)),
+    url('jardim-azul.jpg') center/cover;
+}
+
+.final-section h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,7vw,65px);
+  font-weight:400;
+  color:#d4e6ff;
+}
+
+.final-section p {
+  color:#d4e3fa;
+  max-width:550px;
+  margin:25px auto;
+  line-height:2;
+  font-size:14px;
+}
+
+footer {
+  text-align:center;
+  padding:30px 15px;
+  color:#819ec4;
+  font-size:11px;
+  letter-spacing:2px;
+  background:#030c1c;
+}
+
+/* EFEITOS */
+
+.stars {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+.star {
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#d5e9ff;
+  box-shadow
